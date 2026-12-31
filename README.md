@@ -2,6 +2,9 @@
 
 Interactive portfolio cinema reservation demo for a fictional Nova Cinema. Uses real movie titles and a weekly schedule with exact halls and seats.
 
+Live production: https://nova-cinema-one.vercel.app  
+GitHub repository: https://github.com/Omarinho-coder16/nova-cinema
+
 ## Features
 
 - Seven day tabs with every real movie available each day
