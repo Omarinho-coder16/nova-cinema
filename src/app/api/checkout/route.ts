@@ -38,7 +38,7 @@ export async function POST(request: Request) {
       });
       return { order, showtime };
     });
-    return NextResponse.json({ ok: true, orderId: result.order.id, totalCents: result.order.totalCents, seats: result.order.reservations.map((r) => r.seatKey), movie: result.showtime.movie.title, hall: result.showtime.hallName, dayOfWeek: result.showtime.dayOfWeek, hour: result.showtime.hour }, { status: 201 });
+    return NextResponse.json({ ok: true, orderId: result.order.id, qrUrl: `/api/orders/${result.order.id}/qr`, totalCents: result.order.totalCents, seats: result.order.reservations.map((r) => r.seatKey), movie: result.showtime.movie.title, hall: result.showtime.hallName, dayOfWeek: result.showtime.dayOfWeek, hour: result.showtime.hour }, { status: 201 });
   } catch (error) {
     const code = (error as { code?: string }).code;
     if (code === "P2002") return NextResponse.json({ error: "One of those seats was just reserved" }, { status: 409 });

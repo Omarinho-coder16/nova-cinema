@@ -18,6 +18,8 @@ GitHub repository: https://github.com/Omarinho-coder16/nova-cinema
 - Google sign-in with OAuth credentials
 - Popcorn and drink add-ons
 - Demo checkout with no real payment
+- Unique QR code for every completed order
+- QR verification endpoint for cinema entrance validation
 - Contact form to `mindgames765@gmail.com`
 - Owner login/dashboard for reserved seats
 - Sample data reset
@@ -82,6 +84,10 @@ Without `GMAIL_APP_PASSWORD`, contact submissions are logged to the server conso
 ## Seat concurrency
 
 `SeatReservation` has a unique constraint on `(showtimeId, seatKey)`. Checkout runs in a database transaction and checks for conflicts before creating the order/reservations. Two simultaneous requests for the same seat result in one `201` success and one `409` conflict.
+
+## Order QR codes
+
+Every completed checkout receives a unique order ID. The confirmation page displays and allows downloading a QR code for that order. The QR encodes `/api/orders/<orderId>/verify`. Scanning it validates the order against the database and returns the movie, hall, day, hour, seats and order status.
 
 ## Commands
 
