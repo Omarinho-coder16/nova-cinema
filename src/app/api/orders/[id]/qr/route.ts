@@ -7,7 +7,7 @@ export async function GET(_request: Request, context: { params: Promise<{ id: st
   const order = await prisma.order.findUnique({ where: { id } });
   if (!order) return NextResponse.json({ error: "Order not found" }, { status: 404 });
   const base = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
-  const verifyUrl = `${base}/api/orders/${id}/verify`;
+  const verifyUrl = `${base}/ticket/${id}`;
   const buffer = await QRCode.toBuffer(verifyUrl, {
     type: "png",
     width: 420,

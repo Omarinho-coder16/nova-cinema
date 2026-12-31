@@ -19,7 +19,7 @@ GitHub repository: https://github.com/Omarinho-coder16/nova-cinema
 - Popcorn and drink add-ons
 - Demo checkout with no real payment
 - Unique QR code for every completed order
-- QR verification endpoint for cinema entrance validation
+- Printable ticket page opened by scanning the QR code
 - Contact form to `mindgames765@gmail.com`
 - Owner login/dashboard for reserved seats
 - Sample data reset
@@ -87,7 +87,7 @@ Without `GMAIL_APP_PASSWORD`, contact submissions are logged to the server conso
 
 ## Order QR codes
 
-Every completed checkout receives a unique order ID. The confirmation page displays and allows downloading a QR code for that order. The QR encodes `/api/orders/<orderId>/verify`. Scanning it validates the order against the database and returns the movie, hall, day, hour, seats and order status.
+Every completed checkout receives a unique order ID. The confirmation page displays and allows downloading a QR code for that order. The QR encodes `/ticket/<orderId>`. Scanning it opens a printable ticket page that validates the order against the database and shows the film, exact date/year/month/day, hour, hall, seats, price, customer, order ID and status.
 
 ## Commands
 

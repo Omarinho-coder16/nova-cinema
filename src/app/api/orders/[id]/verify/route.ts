@@ -17,6 +17,7 @@ export async function GET(_request: Request, context: { params: Promise<{ id: st
   return NextResponse.json({
     valid: true,
     orderId: order.id,
+    createdAt: order.createdAt.toISOString(),
     status: order.status,
     customer: order.customer.name,
     movie: reservation?.showtime.movie.title ?? "Nova Cinema",
